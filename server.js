@@ -7,18 +7,20 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename); 
 
 const app = express();
-const PORT = 3014;
+export const PORT = 3014;
 
 const FILE_SYSTEM_PAGE = '/cdn';
 const BUILD_DIR = 'test/build';
 const ORIGIN_DIR = path.join(__dirname, BUILD_DIR);
 
-const ServerHomePage = path.join(__dirname, "serverHomePage.html");
+const PROJECT_ZIP_PATH = path.join(ORIGIN_DIR, 'uploads/project.zip');
+
+const ServerHomePage = path.join(__dirname, "homepage/serverHomePage.html");
 
 var DomainUrl = '';
 
 const isObjectEmpty = (objectName) => {
-  return Object.keys(objectName).length === 0
+    return Object.keys(objectName).length === 0
 }
 function getJSONDirFiles(dirpath) {
     let physicalDirPath = path.join(ORIGIN_DIR, dirpath);
@@ -76,10 +78,10 @@ app.get('/{*splat}', (req, res) => {
     notFoundResponse(res);
 });
 
-
 // Start server
 app.listen(PORT, () => {
     console.log(`Listening to port ${PORT}` + ` http://localhost:${PORT}`);
 });
 
 app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));
+app.use(express.static(path.join(__dirname, 'homepage')));
