@@ -35,6 +35,9 @@ function getJSONDirFiles(dirpath) {
     return filenameUrlDict;
 }
 
+const notFoundResponse = (res) => res.status(404).send("404. Not found");
+
+// Display a JSON based file system
 app.get(`${FILE_SYSTEM_PAGE}{*splat}`, (req, res, next) => {
     if (DomainUrl == '')
         DomainUrl = `${req.protocol}://${req.host}`;
@@ -43,7 +46,7 @@ app.get(`${FILE_SYSTEM_PAGE}{*splat}`, (req, res, next) => {
     let physicalPath = path.join(ORIGIN_DIR + fileurl);
     physicalPath = physicalPath.replaceAll('%20', ' ');
     if (!fs.existsSync(physicalPath))
-        return res.status(404);
+        return notFoundResponse(res);
     
     if (fs.statSync(physicalPath).isDirectory()) {
         const JSONfiles = getJSONDirFiles(fileurl);
@@ -57,14 +60,18 @@ app.get(`${FILE_SYSTEM_PAGE}{*splat}`, (req, res, next) => {
         if (!err) return;
         if (err.status !== 404) return next(err);
 
-        return res.status(404);
+        return notFoundResponse(res);
     });
 });
 
+
+// Show 404 error on any other pages
 app.get('/{*splat}', (req, res) => {
-    res.send("no existance");
+    notFoundResponse(res);
 });
 
+
+// Start server
 app.listen(PORT, () => {
     console.log(`Listening to port ${PORT}` + ` http://localhost:${PORT}`);
 });
