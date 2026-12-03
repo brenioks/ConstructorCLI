@@ -1,0 +1,107 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DroidMaker Compiler</title>
+    <style>
+        html {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: aquamarine;
+            background-color: darkslategray;
+        }
+        a {
+            font-weight: bold;
+            color: antiquewhite;
+        }
+        button {
+            display: inline-block;
+            padding: 5px 10px; 
+            border: none;
+            border-radius: 10px;
+            background-color: cadetblue;
+        }
+        button:hover {
+            cursor: pointer;
+            background-color: darkseagreen;
+        }
+        
+        .text_header_droidmaker {
+            color: antiquewhite;
+            font-size: 3.5em;
+        }
+        .text_header_compiler {
+            color: aquamarine;
+            font-size: 1.3em;
+            padding: 3px 6px;
+            padding-top: 0;
+            background-color: color-mix(in srgb, darkslategray, black 30%);
+            border-radius: 6px;
+        }
+
+        .content {
+            margin-left: 3em;
+        }
+
+        /* Tooltip container */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            font-weight: bold;
+            color: cadetblue;
+            padding-left: 1px;
+            border-bottom: 1px dotted cadetblue; /* Add dots under the hoverable text */
+            cursor: pointer;
+        }
+
+        /* Tooltip text */
+        .tooltiptext {
+            visibility: hidden;
+            position: absolute;
+            margin-top: 10px;
+            margin-left: -5px;
+            padding: 3px 6px;
+            width: 20em;
+            max-width: max-content;
+            font-weight: normal;
+            font-style: italic;
+            color: darkturquoise;
+            background-color: color-mix(in srgb, darkslategray, black 30%);
+            text-align: left;
+            border: solid 1px cadetblue;
+            border-radius: 6px;
+            z-index: 1;
+            cursor: auto;
+        }
+
+        /* Show the tooltip text on hover */
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="text_header_droidmaker">DroidMaker <span class="text_header_compiler">Compiler</span></h1>
+
+    <div class="content">
+        <div>
+            <span>Head to <a href="/cdn/">File System (<code>.../cdn/</code>)</a></span>
+            <div class="tooltip">(?)
+                <span class="tooltiptext">
+                    Goes to the server's File System, where all cached and output files are found </span> </div>
+        </div>
+        <br>
+        <br>
+        <div>
+            <span><button>Import project</button> (single zipped file)</span>
+        </div>
+        <br>
+        <div>
+            <span><button>Compile project</button> from the File System</span>
+            <div class="tooltip">(?)
+                <span class="tooltiptext">
+                    Leads to <code><a href="/compile">.../compile</a></code>, where the backend will start to send back 
+                    every <code>stdout</code> from Igor (GM's Compiler) </span> </div>
+        </div>
+    </div>
+</body>
+</html>

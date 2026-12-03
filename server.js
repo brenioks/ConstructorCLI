@@ -13,6 +13,8 @@ const FILE_SYSTEM_PAGE = '/cdn';
 const BUILD_DIR = 'test/build';
 const ORIGIN_DIR = path.join(__dirname, BUILD_DIR);
 
+const ServerHomePage = path.join(__dirname, "serverHomePage.html");
+
 var DomainUrl = '';
 
 const isObjectEmpty = (objectName) => {
@@ -63,6 +65,10 @@ app.get(`${FILE_SYSTEM_PAGE}{*splat}`, (req, res, next) => {
         return notFoundResponse(res);
     });
 });
+
+app.get("", (req, res) => {
+    res.sendFile(ServerHomePage);
+})
 
 
 // Show 404 error on any other pages
