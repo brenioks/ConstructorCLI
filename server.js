@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename); 
 
 const app = express();
-const PORT = 3015;
+const PORT = 3014;
 
 const FILE_SYSTEM_PAGE = '/cdn';
 const BUILD_DIR = 'test/build';
@@ -66,7 +66,7 @@ app.get(`${FILE_SYSTEM_PAGE}{*splat}`, (req, res, next) => {
     });
 });
 
-app.get("", (req, res) => {
+app.get("/", (req, res) => {
     res.sendFile(ServerHomePage);
 })
 
