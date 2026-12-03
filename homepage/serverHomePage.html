@@ -79,6 +79,30 @@
             visibility: visible;
         }
     </style>
+    <script>
+        // const importButton = document.getElementById("importButton");
+
+        async function importProjectZip() {
+            console.log("import pressed");
+
+            const fileInput = document.getElementById('zipInput');
+            if (fileInput.files.length == 0) {
+                console.warn("homepage.js: No file was passed to import");
+                return;
+            }
+
+            const response = await fetch(`http://localhost:3014/uploadraw`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/zip' },
+                body: fileInput.files[0]
+            });
+
+            const result = await response.json();
+            console.log(`homepage.js: ${toString(result)}`);
+        }
+
+        // importButton.onclick(importProjectZip);
+    </script>
 </head>
 <body>
     <h1 class="text_header_droidmaker">DroidMaker <span class="text_header_compiler">Compiler</span></h1>
@@ -93,6 +117,7 @@
         <br>
         <br>
         <div>
+            <input type="file" id="zipInput" accept=".zip" />
             <span><button id="importButton" onclick="importProjectZip()">Import project</button> (single zipped file)</span>
         </div>
         <br>

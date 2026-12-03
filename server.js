@@ -72,6 +72,22 @@ app.get("/", (req, res) => {
     res.sendFile(ServerHomePage);
 })
 
+app.post('/uploadraw', (req, res) => {
+    console.log("upload received!");
+    
+    const writeStream = fs.createWriteStream(PROJECT_ZIP_PATH);
+
+    req.pipe(writeStream);
+
+    writeStream.on('finish', () => {
+        res.send({ message: 'Saved directly via fs!' });
+    });
+
+    writeStream.on('error', (err) => {
+        res.status(500).send({ error: err.message });
+    });
+});
+
 
 // Show 404 error on any other pages
 app.get('/{*splat}', (req, res) => {
