@@ -3,6 +3,7 @@ import path from 'node:path';
 import fs from 'fs';
 import { fileURLToPath } from 'node:url';
 import { PORT, UPLOAD_PAGE, COMPILE_PAGE } from './homepage/serverconfig.js';
+import { testIgorPackage } from './cli.js';
 
 const __filename = fileURLToPath(import.meta.url); 
 const __dirname = path.dirname(__filename); 
@@ -105,7 +106,9 @@ app.post(COMPILE_PAGE, (req, res) => {
         return res.status(500).send("Tried to compile a non-existant project (uploads/project.zip not found)");
     }
 
-    
+    testIgorPackage((newMessage) => {
+        res.send(newMessage);
+    });
 });
 
 app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));

@@ -162,43 +162,49 @@ const user = {
 	},
 }
 
-console.log("Hi Igor starter!");
+export async function testIgorPackage(/** @type Function */ stdoutCallback) {
+	console.log("Hi Igor starter!");
 
-const startResult = await start({
-	task: 'Package',	// 'Run' | 'Package'
-	user,
-	runtime,
-	prefabsPath: "C:/ProgramData/GameMakerStudio2-LTS2026/Prefabs",
-	projectToolPath: "C:/ProgramData/GameMakerStudio2-LTS2026/Plugins/@gm-tools-project-tool-win-x64/ProjectTool.exe",
-	buildPath: "D:/DProjects/DroidMaker/ConstructorCLI/test/build",
-	platform: "Android",
-	device: undefined,
-	runtimeType: 'VM',
-	configName: 'Default',
-	packageFile: "D:/OneDrive/Documents/FreebieProjects/DroidMaker/ConstructorCLI/test/build/output/package.zip"
-}, {
-	displayName: "philosophers pit",
-	dir: "D:/OneDrive/Documents/GameMakerStudio2/philosophers pit",
-	path: "D:/OneDrive/Documents/GameMakerStudio2/philosophers pit/philosophers pit.yyp"
-})
+	const startResult = await start({
+		task: 'Package',	// 'Run' | 'Package'
+		user,
+		runtime,
+		prefabsPath: "C:/ProgramData/GameMakerStudio2-LTS2026/Prefabs",
+		projectToolPath: "C:/ProgramData/GameMakerStudio2-LTS2026/Plugins/@gm-tools-project-tool-win-x64/ProjectTool.exe",
+		buildPath: "D:/DProjects/DroidMaker/ConstructorCLI/test/build",
+		platform: "Android",
+		device: undefined,
+		runtimeType: 'VM',
+		configName: 'Default',
+		packageFile: "D:/OneDrive/Documents/FreebieProjects/DroidMaker/ConstructorCLI/test/build/output/package.zip"
+	}, {
+		displayName: "philosophers pit",
+		dir: "D:/OneDrive/Documents/GameMakerStudio2/philosophers pit",
+		path: "D:/OneDrive/Documents/GameMakerStudio2/philosophers pit/philosophers pit.yyp"
+	})
 
-if (!startResult.ok) {
-	console.error("Igor job failed!");
-	process.exit(1);
+	if (!startResult.ok) {
+		console.error("Igor job failed!");
+		process.exit(1);
+	}
+
+	const job = startResult.data;
+
+	let stdout = "";
+	job.events.createGroup({
+		stdout: content => {
+			let newMessage = content.substring(stdout.length, content.length - 1);
+			console.log(newMessage);
+			stdoutCallback(newMessage);
+			stdout = content;
+		},
+		stop: content => {
+			console.log("\n", content);
+			stdoutCallback(`\n${content}`);
+		},
+		stopping: undefined
+	});
 }
-
-const job = startResult.data;
-console.log(job);
-
-let stdout = "";
-job.events.createGroup({
-	stdout: content => {
-		console.log(content.substring(stdout.length, content.length - 1));
-		stdout = content;
-	},
-	stop: content => console.log("\n", content),
-	stopping: undefined
-});
 
 // For my happiness, the compiler crashes only after compiling everything correctly
 // and right when it starts doing android related stuff. So, no need to handle apks
