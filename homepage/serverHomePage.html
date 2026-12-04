@@ -93,7 +93,7 @@
 
             const response = await fetch(`http://localhost:3014/uploadraw`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/zip' },
+                headers: { 'Content-Type': 'application/zip', 'X-File-Name': fileInput.files[0].name },
                 body: fileInput.files[0]
             });
 

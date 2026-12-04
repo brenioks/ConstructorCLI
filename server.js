@@ -13,7 +13,8 @@ const FILE_SYSTEM_PAGE = '/cdn';
 const BUILD_DIR = 'test/build';
 const ORIGIN_DIR = path.join(__dirname, BUILD_DIR);
 
-const PROJECT_ZIP_PATH = path.join(ORIGIN_DIR, 'uploads/project.zip');
+const UPLOADS_DIR = path.join(ORIGIN_DIR, 'uploads');
+const PROJECT_ZIP_PATH = path.join(UPLOADS_DIR, 'project.zip');
 
 const ServerHomePage = path.join(__dirname, "homepage/serverHomePage.html");
 
@@ -75,16 +76,21 @@ app.get("/", (req, res) => {
 app.post('/uploadraw', (req, res) => {
     console.log("upload received!");
     
+    const filename = req.headers['x-file-name'] ?? "unnamed.zip";
+
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
     const writeStream = fs.createWriteStream(PROJECT_ZIP_PATH);
 
     req.pipe(writeStream);
 
     writeStream.on('finish', () => {
         res.send({ message: 'Saved directly via fs!' });
+        console.log("zip saved!" + ` at ${PROJECT_ZIP_PATH}` + ` (original: ${filename})`);
     });
 
     writeStream.on('error', (err) => {
         res.status(500).send({ error: err.message });
+        console.error("couldn't save zip!\nreason: " + err.message);
     });
 });
 
