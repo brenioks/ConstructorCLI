@@ -12,17 +12,24 @@
 
     <div class="content">
         <ul>
-            <li><span>Head to <a href="/cdn/">File System (<code>.../cdn/</code>)</a></span>
+            <li><span>Head to <a href="/cdn/">File System (<code>/cdn</code>)</a></span>
                 <div class="tooltip">(?)
                     <span class="tooltiptext">
-                        Goes to the server's File System, where all cached and output files are found </span> </div> </li>
+                        Goes to the server's File System, which displays the hierarchy using JSON, where all the 
+                        input (<code><a href="/cdn/uploads/">/cdn/uploads</a></code>), 
+                        output (<code><a href="/cdn/output/">/cdn/output</a></code>) 
+                        and cached (<code><a href="/cdn/cache/">/cdn/cache</a></code>) files are stored at </span> </div> </li>
         </ul>
         <br>
         <h1>Client testing</h1>
         <ul>
             <div>
                 <input type="file" id="zipInput" accept=".zip" hidden />
-                <span><button id="importButton">Import project</button> (single zipped file)</span> </div>
+                <span><button id="importButton">Import project</button> (single zipped file)</span>
+                <div class="tooltip">(?)
+                    <span class="tooltiptext">
+                        Cry baby </span> </div>
+            </div>
             <br>
             <div>
                 <span><button>Compile project</button> from the File System</span>
