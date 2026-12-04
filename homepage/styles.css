@@ -64,7 +64,8 @@ h1 {
     position: absolute;
     margin-top: 10px;
     margin-left: -5px;
-    padding: 3px 6px;
+    padding: 4px 6px;
+    padding-top: 1px;
     width: 20em;
     max-width: max-content;
     font-weight: normal;
@@ -76,6 +77,7 @@ h1 {
     border-radius: 6px;
     z-index: 1;
     cursor: auto;
+    box-shadow: 0px 4px 10px color-mix(in srgb, black 30%, transparent);
 }
 
 .tooltip:hover .tooltiptext {
