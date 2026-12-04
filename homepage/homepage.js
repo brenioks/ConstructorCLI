@@ -1,7 +1,9 @@
 import { PORT, UPLOAD_PAGE } from './serverconfig.js';
 
-const importButton = document.getElementById("importButton");
+const importButton = document.getElementById('importButton');
 const fileInput = document.getElementById('zipInput');
+const compileButton = document.getElementById('compileButton');
+compileButton.disabled = fileInput.files[0] == null;
 
 importButton.addEventListener('click', () => {
     fileInput.click();
@@ -12,6 +14,7 @@ fileInput.addEventListener('change', async () => {
     if (!file) return;
 
     console.log("Import start");
+    compileButton.disabled = true;
     importButton.disabled = true;
 
     try {
@@ -29,5 +32,6 @@ fileInput.addEventListener('change', async () => {
         console.error(err);
     }
 
+    compileButton.disabled = false;
     importButton.disabled = false;
 })
