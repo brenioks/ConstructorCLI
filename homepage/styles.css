@@ -8,6 +8,9 @@ a {
     font-weight: bold;
     color: antiquewhite;
 }
+a:hover {
+    color: darkseagreen;
+}
 
 button {
     display: inline-block;
@@ -19,6 +22,11 @@ button {
 button:hover {
     cursor: pointer;
     background-color: darkseagreen;
+}
+button:disabled {
+    cursor: not-allowed;
+    color: cadetblue;
+    background-color: color-mix(in srgb, darkslategray, black 30%);
 }
 
 h1 {
