@@ -4,12 +4,24 @@ html {
     background-color: darkslategray;
 }
 
-a {
+a, a code {
     font-weight: bold;
     color: antiquewhite;
 }
-a:hover {
+a:hover, a code:hover {
     color: darkseagreen;
+}
+
+code {
+    border: 0;
+    border-radius: 2px;
+    margin: 2px;
+    padding: 2px 4px;
+    font-style: normal;
+    font-weight: normal;
+    /*color: color-mix(in srgb, pink 100%, color);*/
+    color: pink;
+    background-color: color-mix(in srgb, black 30%, transparent);
 }
 
 button {
