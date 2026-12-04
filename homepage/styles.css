@@ -1,27 +1,38 @@
+:root {
+    --color-darker: color-mix(in srgb, black 30%, transparent);
+    --color-bg: darkslategray;
+    --color-bg-darker: color-mix(in srgb, var(--color-bg), black 30%);
+    --color-button: cadetblue;
+    --color-hover: darkseagreen;
+    --color-text-primary: aquamarine;
+    --color-text-link: antiquewhite;
+    --color-text-link-hover: var(--color-hover);
+    --color-text-code-primary: pink;
+    --color-text-code-link: var(--color-text-link);
+}
+
 html {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: aquamarine;
-    background-color: darkslategray;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg);
 }
 
 a, a code {
     font-weight: bold;
-    color: antiquewhite;
+    color: var(--color-text-link);
 }
 a:hover, a code:hover {
-    color: darkseagreen;
+    color: var(--color-text-link-hover);
 }
 
 code {
-    border: 0;
     border-radius: 2px;
     margin: 2px;
     padding: 2px 4px;
     font-style: normal;
     font-weight: normal;
-    /*color: color-mix(in srgb, pink 100%, color);*/
-    color: pink;
-    background-color: color-mix(in srgb, black 30%, transparent);
+    color: var(--color-text-code-primary);
+    background-color: var(--color-darker);
 }
 
 button {
@@ -29,22 +40,22 @@ button {
     padding: 5px 10px; 
     border: none;
     border-radius: 10px;
-    background-color: cadetblue;
+    background-color: var(--color-button);
 }
 button:hover {
     cursor: pointer;
-    background-color: darkseagreen;
+    background-color: var(--color-hover);
 }
 button:disabled {
     cursor: not-allowed;
-    color: cadetblue;
-    background-color: color-mix(in srgb, darkslategray, black 30%);
+    color: var(--color-button);
+    background-color: var(--color-bg-darker);
 }
 
 h1 {
     color: antiquewhite;
     margin-right: 0.5em;
-    border-bottom: 1px dashed cadetblue;
+    border-bottom: 1px dashed var(--color-button);
 }
 
 /* Main Header(s) of the page */
@@ -58,7 +69,7 @@ h1 {
     font-size: 1.3em;
     padding: 3px 6px;
     padding-top: 0;
-    background-color: color-mix(in srgb, darkslategray, black 30%);
+    background-color: var(--color-bg-darker);
     border-radius: 6px;
 }
 
@@ -74,7 +85,7 @@ h1 {
     font-weight: bold;
     color: cadetblue;
     padding-left: 1px;
-    border-bottom: 1px dotted cadetblue; /* Add dots under the hoverable text */
+    border-bottom: 1px dotted var(--color-button); /* Add dots under the hoverable text */
     cursor: pointer;
 }
 
@@ -90,14 +101,15 @@ h1 {
     max-width: max-content;
     font-weight: normal;
     font-style: italic;
+    text-align: justify;
     color: darkturquoise;
-    background-color: color-mix(in srgb, darkslategray, black 30%);
+    background-color: var(--color-bg-darker);
     text-align: left;
     border: solid 1px cadetblue;
     border-radius: 6px;
     z-index: 1;
     cursor: auto;
-    box-shadow: 0px 4px 10px color-mix(in srgb, black 30%, transparent);
+    box-shadow: 0px 4px 10px var(--color-darker);
 }
 
 .tooltip:hover .tooltiptext {
