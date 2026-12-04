@@ -99,18 +99,18 @@
         </ul>
         <br>
         <h1>Client testing</h1>
-        <div>
-            <input type="file" id="zipInput" accept=".zip" hidden />
-            <span><button id="importButton">Import project</button> (single zipped file)</span>
-        </div>
-        <br>
-        <div>
-            <span><button>Compile project</button> from the File System</span>
-            <div class="tooltip">(?)
-                <span class="tooltiptext">
-                    Leads to <code><a href="/compile">.../compile</a></code>, where the backend will start to send back 
-                    every <code>stdout</code> from Igor (GM's Compiler) </span> </div>
-        </div>
+        <ul>
+            <div>
+                <input type="file" id="zipInput" accept=".zip" hidden />
+                <span><button id="importButton">Import project</button> (single zipped file)</span> </div>
+            <br>
+            <div>
+                <span><button>Compile project</button> from the File System</span>
+                <div class="tooltip">(?)
+                    <span class="tooltiptext">
+                        Leads to <code><a href="/compile">.../compile</a></code>, where the backend will start to send back 
+                        every <code>stdout</code> from Igor (GM's Compiler) </span> </div>
+        </ul>
     </div>
 </body>
 </html>
