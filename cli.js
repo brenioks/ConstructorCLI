@@ -140,7 +140,7 @@ async function start(settings, project) {
 	const packageDir = settings.packageFile.substring(0, settings.packageFile.lastIndexOf("/"));
 	const packageFile = settings.packageFile.substring(settings.packageFile.lastIndexOf("/") + 1);
 	if (settings.task === "Package") {
-		job.events.once('stop', () => spawn("explorer", ["/select,", ".\\" + packageFile], {cwd: packageDir}));
+		// job.events.once('stop', () => spawn("explorer", ["/select,", ".\\" + packageFile], {cwd: packageDir}));
 	}
 
 	return Ok(job);
