@@ -98,10 +98,10 @@ app.post(UPLOAD_PAGE, (req, res) => {
     });
 });
 
-app.post(COMPILE_PAGE, (req, res) => {
+app.post(COMPILE_PAGE, async (req, res) => {
     console.log("request to compile!");
 
-    if (!fs.existsSync()) {
+    if (!fs.existsSync(PROJECT_ZIP_PATH)) {
         console.error("project.zip not found at uploads/");
         return res.status(500).send("Tried to compile a non-existant project (uploads/project.zip not found)");
     }
@@ -116,13 +116,19 @@ app.post(COMPILE_PAGE, (req, res) => {
     };
 
     console.log("[Server] Igor start");
-    let compiledZipFilename = testIgorPackage((newMessage) => {
-        sendEvent({ status: 'stdout', message: newMessage });
-    });
-    console.log("[Server] Igor done");
-
-    sendEvent({ status: 'done', downloadUrl: `${FILE_SYSTEM_PAGE}/output/${compiledZipFilename}` });
-    res.end();
+    // Where all the magic happens
+    let compiledZipFilename = await testIgorPackage(
+        (newMessage) => {
+            sendEvent({ status: 'stdout', message: newMessage });
+        },
+        (stopMessage) => {
+            console.log(compiledZipFilename);
+            sendEvent({ status: 'stdout', message: stopMessage });
+            sendEvent({ status: 'done', downloadUrl: `${FILE_SYSTEM_PAGE}/output/${compiledZipFilename}` });
+            res.end();
+            console.log("[Server] Igor done");
+        }
+    );
 });
 
 app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));

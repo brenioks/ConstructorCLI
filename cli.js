@@ -162,7 +162,7 @@ const user = {
 	},
 }
 
-export async function testIgorPackage(/** @type Function */ stdoutCallback) {
+export async function testIgorPackage(/** @type Function */stdoutCallback, /** @type Function */stopCallback) {
 	console.log("Hi Igor starter!");
 
 	const startResult = await start({
@@ -200,7 +200,7 @@ export async function testIgorPackage(/** @type Function */ stdoutCallback) {
 		},
 		stop: content => {
 			console.log("\n", content);
-			stdoutCallback(`\n${content}`);
+			stopCallback(content);
 		},
 		stopping: undefined
 	});
