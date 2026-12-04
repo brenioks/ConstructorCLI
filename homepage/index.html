@@ -16,9 +16,9 @@
                 <div class="tooltip">(?)
                     <span class="tooltiptext">
                         Goes to the server's File System, which displays the hierarchy using JSON, where all the 
-                        input (<code><a href="/cdn/uploads/">/cdn/uploads</a></code>), 
-                        output (<code><a href="/cdn/output/">/cdn/output</a></code>) 
-                        and cached (<code><a href="/cdn/cache/">/cdn/cache</a></code>) files are stored at </span> </div> </li>
+                        input (<code><a href="/cdn/uploads/">/uploads/</a></code>), 
+                        output (<code><a href="/cdn/output/">/output/</a></code>) 
+                        and cached (<code><a href="/cdn/cache/">/cache/</a></code>) files are stored at </span> </div> </li>
         </ul>
         <br>
         <h1>Client testing</h1>
@@ -28,15 +28,21 @@
                 <span><button id="importButton">Import project</button> (single zipped file)</span>
                 <div class="tooltip">(?)
                     <span class="tooltiptext">
-                        Asks for a .zip file and straight up uploads it to <code><a href="/cdn/uploads/">/cdn/uploads</a></code> </span> </div>
+                        Asks for a .zip file and straight up uploads it to <code><a href="/cdn/uploads/">/uploads/</a></code> </span> </div>
             </div>
             <br>
             <div>
                 <span><button id="compileButton">Compile project</button> from the File System</span>
                 <div class="tooltip">(?)
                     <span class="tooltiptext">
-                        Leads to <code><a href="/compile">.../compile</a></code>, where the backend will start to send back 
-                        every <code>stdout</code> from Igor (GM's Compiler) </span> </div>
+                        Compiles the project imported by the user. The project zip is found at <code><a href="/cdn/uploads/">/uploads/</a></code>
+                        <br>
+                        <br>
+                        Uses the <code>POST</code> method at <code><a href="/compile">/compile</a></code>. That <q>page</q> keeps sending Igor's (GM's compiler)
+                        output back to the client using server events (eg.: <code>{ status: "stdout", message: "Writing Chunk... SPRT size ... 0.00 MB" }</code>)
+                        until compilation finishes, where there will be a zipped file inside <code><a href="/cdn/output/">/output/</a></code>.
+                        Then the server sends the zipped game url to the client to download and manage themselves
+                    </span> </div>
         </ul>
     </div>
 </body>
