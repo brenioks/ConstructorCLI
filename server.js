@@ -2,12 +2,12 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'fs';
 import { fileURLToPath } from 'node:url';
+import { PORT, UPLOAD_PAGE } from './homepage/serverconfig.js';
 
 const __filename = fileURLToPath(import.meta.url); 
 const __dirname = path.dirname(__filename); 
 
 const app = express();
-export const PORT = 3014;
 
 const FILE_SYSTEM_PAGE = '/cdn';
 const BUILD_DIR = 'test/build';
@@ -16,7 +16,7 @@ const ORIGIN_DIR = path.join(__dirname, BUILD_DIR);
 const UPLOADS_DIR = path.join(ORIGIN_DIR, 'uploads');
 const PROJECT_ZIP_PATH = path.join(UPLOADS_DIR, 'project.zip');
 
-const ServerHomePage = path.join(__dirname, "homepage/serverHomePage.html");
+const HomePage = path.join(__dirname, "homepage/index.html");
 
 var DomainUrl = '';
 
@@ -70,10 +70,10 @@ app.get(`${FILE_SYSTEM_PAGE}{*splat}`, (req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-    res.sendFile(ServerHomePage);
+    res.sendFile(HomePage);
 })
 
-app.post('/uploadraw', (req, res) => {
+app.post(UPLOAD_PAGE, (req, res) => {
     console.log("upload received!");
     
     const filename = req.headers['x-file-name'] ?? "unnamed.zip";
@@ -84,7 +84,7 @@ app.post('/uploadraw', (req, res) => {
     req.pipe(writeStream);
 
     writeStream.on('finish', () => {
-        res.send({ message: 'Saved directly via fs!' });
+        res.send({ message: 'Zip received and saved!' });
         console.log("zip saved!" + ` at ${PROJECT_ZIP_PATH}` + ` (original: ${filename})`);
     });
 
@@ -95,7 +95,7 @@ app.post('/uploadraw', (req, res) => {
 });
 
 app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));
-app.use('/', express.static(path.join(__dirname, 'homepage')));
+app.use(express.static(path.join(__dirname, 'homepage')));
 
 // Show 404 error on any other pages
 app.get('/{*splat}', (req, res) => {
