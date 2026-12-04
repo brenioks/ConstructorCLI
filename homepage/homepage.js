@@ -1,24 +1,33 @@
 import { PORT, UPLOAD_PAGE } from './serverconfig.js';
 
 const importButton = document.getElementById("importButton");
+const fileInput = document.getElementById('zipInput');
 
-async function importProjectZip() {
+importButton.addEventListener('click', () => {
+    fileInput.click();
+});
+
+fileInput.addEventListener('change', async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+
     console.log("Import start");
+    importButton.disabled = true;
 
-    const fileInput = document.getElementById('zipInput');
-    if (fileInput.files.length == 0) {
-        console.warn("No file was passed to import");
-        return;
+    try {
+        const response = await fetch(`http://localhost:${PORT}${UPLOAD_PAGE}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/zip', 'X-File-Name': fileInput.files[0].name },
+            body: fileInput.files[0]
+        });
+
+        if (!response.ok) throw new Error('Upload failed');
+
+        const result = await response.json();
+        console.log(`${JSON.stringify(result)}`);
+    } catch (err) {
+        console.error(err);
     }
 
-    const response = await fetch(`http://localhost:${PORT}${UPLOAD_PAGE}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/zip', 'X-File-Name': fileInput.files[0].name },
-        body: fileInput.files[0]
-    });
-
-    const result = await response.json();
-    console.log(`${JSON.stringify(result)}`);
-}
-
-importButton.addEventListener('click', importProjectZip);
+    importButton.disabled = false;
+})
