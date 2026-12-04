@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'fs';
 import { fileURLToPath } from 'node:url';
-import { PORT, UPLOAD_PAGE } from './homepage/serverconfig.js';
+import { PORT, UPLOAD_PAGE, COMPILE_PAGE } from './homepage/serverconfig.js';
 
 const __filename = fileURLToPath(import.meta.url); 
 const __dirname = path.dirname(__filename); 
@@ -23,6 +23,9 @@ var DomainUrl = '';
 const isObjectEmpty = (objectName) => {
     return Object.keys(objectName).length === 0
 }
+const pathIsDirectory = (path) => {
+    return fs.statSync(path).isDirectory();
+}
 function getJSONDirFiles(dirpath) {
     let physicalDirPath = path.join(ORIGIN_DIR, dirpath);
     let filenameUrlDict = {};
@@ -32,7 +35,7 @@ function getJSONDirFiles(dirpath) {
         let physicalPath = path.join(physicalDirPath, filename);
         if (!fs.existsSync(physicalPath))
             return;
-        let isDirectory = fs.statSync(physicalPath).isDirectory();
+        let isDirectory = pathIsDirectory(physicalPath);
         let dirSlash = isDirectory? '/' : '';
         let folderIcon = isDirectory? '📁 ' : '';
         filenameUrlDict[folderIcon + filename + dirSlash] = DomainUrl + FILE_SYSTEM_PAGE + fileurl.replaceAll(' ', '%20') + dirSlash;
@@ -53,7 +56,7 @@ app.get(`${FILE_SYSTEM_PAGE}{*splat}`, (req, res, next) => {
     if (!fs.existsSync(physicalPath))
         return notFoundResponse(res);
     
-    if (fs.statSync(physicalPath).isDirectory()) {
+    if (pathIsDirectory(physicalPath)) {
         const JSONfiles = getJSONDirFiles(fileurl);
         let response = 'empty directory.';
         if (!isObjectEmpty(JSONfiles)) {
@@ -92,6 +95,17 @@ app.post(UPLOAD_PAGE, (req, res) => {
         res.status(500).send({ error: err.message });
         console.error("couldn't save zip!\nreason: " + err.message);
     });
+});
+
+app.post(COMPILE_PAGE, (req, res) => {
+    console.log("request to compile!");
+
+    if (!fs.existsSync()) {
+        console.error("project.zip not found at uploads/");
+        return res.status(500).send("Tried to compile a non-existant project (uploads/project.zip not found)");
+    }
+
+    
 });
 
 app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));
