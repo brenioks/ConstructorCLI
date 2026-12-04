@@ -94,6 +94,8 @@ app.post('/uploadraw', (req, res) => {
     });
 });
 
+app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));
+app.use('/', express.static(path.join(__dirname, 'homepage')));
 
 // Show 404 error on any other pages
 app.get('/{*splat}', (req, res) => {
@@ -104,6 +106,3 @@ app.get('/{*splat}', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Listening to port ${PORT}` + ` http://localhost:${PORT}`);
 });
-
-app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));
-app.use(express.static(path.join(__dirname, 'homepage')));
