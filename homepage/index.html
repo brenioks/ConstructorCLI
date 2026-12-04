@@ -26,9 +26,15 @@
             background-color: darkseagreen;
         }
         
-        .text_header_droidmaker {
+        h1 {
             color: antiquewhite;
+            margin-right: 0.5em;
+            border-bottom: 1px dashed cadetblue;
+        }
+        .text_header_droidmaker {
+            margin-top: 0;
             font-size: 3.5em;
+            margin-left: 0;
         }
         .text_header_compiler {
             color: aquamarine;
@@ -85,17 +91,17 @@
     <h1 class="text_header_droidmaker">DroidMaker <span class="text_header_compiler">Compiler</span></h1>
 
     <div class="content">
-        <div>
-            <span>Head to <a href="/cdn/">File System (<code>.../cdn/</code>)</a></span>
-            <div class="tooltip">(?)
-                <span class="tooltiptext">
-                    Goes to the server's File System, where all cached and output files are found </span> </div>
-        </div>
+        <ul>
+            <li><span>Head to <a href="/cdn/">File System (<code>.../cdn/</code>)</a></span>
+                <div class="tooltip">(?)
+                    <span class="tooltiptext">
+                        Goes to the server's File System, where all cached and output files are found </span> </div> </li>
+        </ul>
         <br>
-        <br>
+        <h1>Client testing</h1>
         <div>
             <input type="file" id="zipInput" accept=".zip" />
-            <span><button id="importButton"">Import project</button> (single zipped file)</span>
+            <span><button id="importButton">Import project</button> (single zipped file)</span>
         </div>
         <br>
         <div>
