@@ -1,4 +1,4 @@
-import { PORT, UPLOAD_PAGE } from './serverconfig.js';
+import { COMPILE_PAGE, PORT, UPLOAD_PAGE } from './serverconfig.js';
 
 const importButton = document.getElementById('importButton');
 const fileInput = document.getElementById('zipInput');
@@ -34,4 +34,32 @@ fileInput.addEventListener('change', async () => {
 
     compileButton.disabled = false;
     importButton.disabled = false;
-})
+});
+
+compileButton.addEventListener('click', async () => {
+    const response = await fetch(`http://localhost:${PORT}${COMPILE_PAGE}`, {
+        method: 'POST',
+    });
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split('\n\n');
+
+        for (const line of lines) {
+            const data = JSON.parse(line.replace('data: ', ''));
+
+            if (data.status === 'stdout') {
+                console.log(data.message);
+            } else if (data.status === 'done') {
+                console.log('Complete! Starting download...');
+                window.location.href = data.downloadUrl;
+            }
+        }
+    }
+});
