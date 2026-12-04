@@ -105,10 +105,24 @@ app.post(COMPILE_PAGE, (req, res) => {
         console.error("project.zip not found at uploads/");
         return res.status(500).send("Tried to compile a non-existant project (uploads/project.zip not found)");
     }
+    
+    // Server events headers
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
 
-    testIgorPackage((newMessage) => {
-        res.send(newMessage);
+    const sendEvent = (data) => {
+        res.write(`data: ${JSON.stringify(data)}\n\n`);
+    };
+
+    console.log("[Server] Igor start");
+    let compiledZipFilename = testIgorPackage((newMessage) => {
+        sendEvent({ status: 'stdout', message: newMessage });
     });
+    console.log("[Server] Igor done");
+
+    sendEvent({ status: 'done', downloadUrl: `${FILE_SYSTEM_PAGE}/output/${compiledZipFilename}` });
+    res.end();
 });
 
 app.use(FILE_SYSTEM_PAGE, express.static(BUILD_DIR));

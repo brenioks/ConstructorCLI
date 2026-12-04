@@ -204,6 +204,7 @@ export async function testIgorPackage(/** @type Function */ stdoutCallback) {
 		},
 		stopping: undefined
 	});
+	return "philosophers pit.zip";	// Bro everything here is hardcoded 😭
 }
 
 // For my happiness, the compiler crashes only after compiling everything correctly
